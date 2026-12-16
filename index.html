@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Abarna Sankarapandian | Portfolio</title>
+<meta name="claude:search" content="Personal portfolio website of an IT graduate and CCTV operator. Five pages (home, skills, projects, experience, contact) open from a top menu, each with its own accent color. Clean, professional look with a light and dark theme. Similar to a resume website or personal CV page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f7fb; --panel:#ffffff; --ink:#14233b; --muted:#5b6b7d; --line:#dfe4ee;
+  --home:#3b4cca; --skills:#0f9d8a; --projects:#7a4cd6; --experience:#d9820f; --contact:#d6456f;
+  --tint-home:#e6e9fb; --tint-skills:#dcf4f0; --tint-projects:#ece4fa; --tint-experience:#fbecd5; --tint-contact:#fadfe8;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0e1522; --panel:#161f30; --ink:#e8eef6; --muted:#a2b0c2; --line:#26334a;
+    --home:#8e9bff; --skills:#4fd1bd; --projects:#b794f4; --experience:#f5b04c; --contact:#ff7fa5;
+    --tint-home:#1b2447; --tint-skills:#10332f; --tint-projects:#2a1f48; --tint-experience:#3a2a10; --tint-contact:#3d1c2b;
+  }
+}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;font-size:16.5px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:900px;margin:0 auto;padding:0 24px}
+
+/* Per-page accent */
+body[data-page="home"]{--accent:var(--home);--tint:var(--tint-home)}
+body[data-page="skills"]{--accent:var(--skills);--tint:var(--tint-skills)}
+body[data-page="projects"]{--accent:var(--projects);--tint:var(--tint-projects)}
+body[data-page="experience"]{--accent:var(--experience);--tint:var(--tint-experience)}
+body[data-page="contact"]{--accent:var(--contact);--tint:var(--tint-contact)}
+
+/* Header */
+header.site{background:var(--panel);border-bottom:4px solid var(--accent);position:sticky;top:0;z-index:5}
+header.site .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
+.brand{font-weight:700;color:var(--ink);text-decoration:none}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;font-weight:500;font-size:.95rem;padding:6px 14px;border-radius:99px}
+nav a:hover{background:var(--tint);color:var(--ink)}
+nav a[aria-current="page"]{background:var(--accent);color:#fff}
+@media (prefers-color-scheme:dark){nav a[aria-current="page"]{color:#0e1522}}
+
+/* Pages */
+.page{display:none;padding:56px 0 72px}
+.page.active{display:block}
+.page-title{font-size:clamp(1.8rem,5vw,2.4rem);font-weight:700;letter-spacing:-.01em;margin-bottom:6px;color:var(--accent)}
+.page-sub{color:var(--muted);margin-bottom:30px}
+h3{font-size:1.1rem;font-weight:600}
+.muted{color:var(--muted)}
+
+/* Home */
+.hero{background:linear-gradient(135deg,var(--tint-home),var(--tint-skills));border:1px solid var(--line);border-radius:14px;padding:48px 36px}
+.role{color:var(--home);font-weight:600;margin-bottom:10px}
+h1{font-size:clamp(2.2rem,6vw,3.4rem);line-height:1.12;font-weight:700;letter-spacing:-.02em}
+.summary{margin-top:16px;max-width:38em;color:var(--muted);font-size:1.1rem}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:28px}
+.fact{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 20px}
+.fact:nth-child(1){border-top:4px solid var(--home)}
+.fact:nth-child(2){border-top:4px solid var(--skills)}
+.fact:nth-child(3){border-top:4px solid var(--experience)}
+.fact b{display:block}
+.fact span{color:var(--muted);font-size:.92rem}
+.about{margin-top:28px;max-width:44em}
+
+/* Buttons */
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:11px 22px;border-radius:8px;text-decoration:none;font-weight:600;border:2px solid var(--accent);color:var(--accent);background:transparent;font:inherit;font-weight:600;cursor:pointer}
+.btn.main{background:var(--accent);color:#fff}
+@media (prefers-color-scheme:dark){.btn.main{color:#0e1522}}
+.btn:hover{opacity:.88}
+
+/* Skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.skill-card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px}
+.skill-card h3{margin-bottom:10px}
+.skill-card:nth-child(1){border-top:4px solid var(--home)}
+.skill-card:nth-child(2){border-top:4px solid var(--projects)}
+.skill-card:nth-child(3){border-top:4px solid var(--experience)}
+.skill-card:nth-child(4){border-top:4px solid var(--contact)}
+.pill{display:inline-block;margin:0 6px 8px 0;padding:4px 14px;border-radius:99px;font-size:.92rem;font-weight:500;background:var(--tint);color:var(--ink)}
+.skill-card:nth-child(1) .pill{background:var(--tint-home)}
+.skill-card:nth-child(2) .pill{background:var(--tint-projects)}
+.skill-card:nth-child(3) .pill{background:var(--tint-experience)}
+.skill-card:nth-child(4) .pill{background:var(--tint-contact)}
+
+/* Projects */
+.card{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--projects);border-radius:10px;padding:24px;margin-bottom:18px}
+.card .meta{color:var(--muted);font-size:.92rem;margin:2px 0 10px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tags span{background:var(--tint-projects);border-radius:6px;padding:2px 10px;font-size:.85rem}
+.card a{color:var(--projects);font-weight:600}
+
+/* Experience */
+.entry{display:grid;grid-template-columns:170px 1fr;gap:8px 24px;background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--experience);border-radius:10px;padding:20px 24px;margin-bottom:16px}
+.entry:nth-of-type(2){border-left-color:var(--skills)}
+.entry .when{color:var(--muted);font-size:.93rem;font-weight:500}
+@media (max-width:600px){.entry{grid-template-columns:1fr}.hero{padding:32px 22px}}
+
+/* Contact */
+.contact-card{background:var(--tint-contact);border:1px solid var(--line);border-radius:14px;padding:32px}
+
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:.92rem}
+</style>
+</head>
+<body data-page="home">
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#home">Abarna S.</a>
+    <nav aria-label="Main">
+      <a href="#home">Home</a><a href="#skills">Skills</a><a href="#projects">Projects</a>
+      <a href="#experience">Experience</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- PAGE 1: HOME -->
+  <section class="page active" id="home">
+    <div class="hero">
+      <p class="role">Information Technology Graduate</p>
+      <h1>Abarna Sankarapandian</h1>
+      <p class="summary">B.Sc IT graduate with hands-on Python and machine learning experience, currently working in security monitoring. Seeking an entry-level role in IT or data.</p>
+      <div class="facts">
+        <div class="fact"><b>Hosur, India</b><span>Location</span></div>
+        <div class="fact"><b>B.Sc Information Technology</b><span>Education</span></div>
+        <div class="fact"><b>CCTV Operator, TEPL</b><span>Current role</span></div>
+      </div>
+    </div>
+    <p class="about">I monitor a full campus through about 4,500 cameras. The role has built my attention to detail, my focus during long shifts, and my habit of reporting issues clearly. Alongside work, I build projects in Python and machine learning, and I am looking to move into a software or data role.</p>
+    <div class="btns">
+      <a class="btn main" href="#skills">See my skills</a>
+      <a class="btn" href="#contact">Contact me</a>
+    </div>
+  </section>
+
+  <!-- PAGE 2: SKILLS -->
+  <section class="page" id="skills">
+    <h2 class="page-title">Skills</h2>
+    <p class="page-sub">What I work with.</p>
+    <div class="skills">
+      <div class="skill-card"><h3>Programming</h3><span class="pill">Python</span><span class="pill">Java</span><span class="pill">C</span></div>
+      <div class="skill-card"><h3>Web</h3><span class="pill">HTML</span><span class="pill">CSS</span></div>
+      <div class="skill-card"><h3>Tools</h3><span class="pill">Git</span><span class="pill">GitHub</span></div>
+      <div class="skill-card"><h3>Languages</h3><span class="pill">English</span><span class="pill">Tamil</span><span class="pill">Kannada</span></div>
+    </div>
+  </section>
+
+  <!-- PAGE 3: PROJECTS -->
+  <section class="page" id="projects">
+    <h2 class="page-title">Projects</h2>
+    <p class="page-sub">Things I have built.</p>
+    <article class="card">
+      <h3>Loan Eligibility Prediction</h3>
+      <p class="meta">Jan - Apr 2025</p>
+      <p>A machine learning model built in Python that predicts whether a loan applicant is eligible, based on their details.</p>
+      <div class="tags"><span>Python</span><span>Machine Learning</span></div>
+    </article>
+    <!-- Copy the article block above to add more projects -->
+  </section>
+
+  <!-- PAGE 4: EXPERIENCE -->
+  <section class="page" id="experience">
+    <h2 class="page-title">Experience and education</h2>
+    <p class="page-sub">Where I have worked and studied.</p>
+    <div class="entry">
+      <div class="when">Aug 2025 - Present</div>
+      <div><h3>CCTV Operator, TEPL</h3><p class="muted">Monitor about 4,500 cameras across a full campus and report incidents.</p></div>
+    </div>
+    <div class="entry">
+      <div class="when">Graduated</div>
+      <div><h3>B.Sc Information Technology</h3><p class="muted">Virudhunagar Hindu Nadar's Senthi Kumara Nadar College</p></div>
+    </div>
+  </section>
+
+  <!-- PAGE 5: CONTACT -->
+  <section class="page" id="contact">
+    <h2 class="page-title">Contact</h2>
+    <p class="page-sub">Let us talk.</p>
+    <div class="contact-card">
+      <p>I am open to IT and data opportunities. The best way to reach me is on LinkedIn.</p>
+      <div class="btns">
+        <a class="btn main" href="https://www.linkedin.com/in/abarna-s-9112a9292" target="_blank" rel="noopener">LinkedIn</a>
+        <!-- Add your own links: -->
+        <!-- <a class="btn" href="mailto:youremail@example.com">Email</a> -->
+        <!-- <a class="btn" href="https://github.com/yourusername">GitHub</a> -->
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer><div class="wrap">&copy; 2026 Abarna Sankarapandian</div></footer>
+
+<script>
+// Simple page switcher: shows one "page" at a time based on the URL hash
+const pages=['home','skills','projects','experience','contact'];
+function show(){
+  let id=location.hash.slice(1);
+  if(!pages.includes(id)) id='home';
+  pages.forEach(p=>document.getElementById(p).classList.toggle('active',p===id));
+  document.body.dataset.page=id;
+  document.querySelectorAll('nav a').forEach(a=>{
+    if(a.getAttribute('href')==='#'+id) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
+  });
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',show);
+show();
+</script>
+</body>
+</html>
